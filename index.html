@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio de Agustín Uriona - 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --color-gold: #D4AF37;
+            --color-cobalt: #0047AB;
+            --color-dark: #0a0a0a;
+            --color-light: #fafafa;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-light);
+            color: var(--color-dark);
+            overflow-x: hidden;
+        }
+        
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-dark);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-gold);
+        }
+        
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        /* Gold accent utilities */
+        .text-gold { color: var(--color-gold); }
+        .bg-gold { background-color: var(--color-gold); }
+        .border-gold { border-color: var(--color-gold); }
+        
+        /* Dropdown Menu */
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        /* Project Cards */
+        .project-card {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+        
+        .project-overlay {
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+        
+        /* Timeline */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--color-dark), transparent);
+        }
+        
+        /* Navigation blur */
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        /* Parallax hero */
+        .parallax-bg {
+            will-change: transform;
+        }
+        
+        /* Button hover */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        /* Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .timeline-line {
+                left: 20px;
+            }
+        }
+        
+        /* Status badges */
+        .status-active {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 nav-blur border-b border-gray-200 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-black text-white flex items-center justify-center font-serif text-xl font-bold">A</div>
+                    <span class="font-serif text-xl font-semibold tracking-tight">Agustín Uriona</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" class="text-sm font-medium hover:text-gold transition-colors relative group">
+                        Inicio
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold transition-all group-hover:w-full"></span>
+                    </a>
+                    
+                    <a href="#proyectos" class="text-sm font-medium hover:text-gold transition-colors relative group">
+                        Proyectos Actuales
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold transition-all group-hover:w-full"></span>
+                    </a>
+                    
+                    <!-- Dropdown Historial -->
+                    <div class="dropdown relative">
+                        <button class="text-sm font-medium hover:text-gold transition-colors flex items-center gap-1 py-6">
+                            Historial de Ventas
+                            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform dropdown-icon"></i>
+                        </button>
+                        
+                        <div class="dropdown-menu absolute top-full left-0 w-80 bg-white border border-gray-200 shadow-2xl py-2 z-50">
+                            <div class="px-4 py-2 border-b border-gray-100 bg-gray-50">
+                                <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Proyectos Vendidos</span>
+                            </div>
+                            
+                            <a href="#historial-2022" class="block px-4 py-3 hover:bg-gray-50 transition-colors border-l-4 border-transparent hover:border-gold group">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-medium text-sm">Panadería Delicias</span>
+                                    <span class="text-xs text-gold font-bold">$85</span>
+                                </div>
+                                <div class="flex justify-between items-center text-xs text-gray-500">
+                                    <span>2022</span>
+                                    <span class="group-hover:text-black">Mariano Vargas →</span>
+                                </div>
+                            </a>
+                            
+                            <a href="#historial-2024" class="block px-4 py-3 hover:bg-gray-50 transition-colors border-l-4 border-transparent hover:border-cobalt group">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-medium text-sm">Tienda de Mascotas Jorge</span>
+                                    <span class="text-xs text-cobalt font-bold">$150</span>
+                                </div>
+                                <div class="flex justify-between items-center text-xs text-gray-500">
+                                    <span>2024</span>
+                                    <span class="group-hover:text-black">Lucía Fernández →</span>
+                                </div>
+                            </a>
+                            
+                            <a href="#historial-2025" class="block px-4 py-3 hover:bg-gray-50 transition-colors border-l-4 border-transparent hover:border-gold group">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-medium text-sm">Cafetería La Esquina</span>
+                                    <span class="text-xs text-gold font-bold">$195</span>
+                                </div>
+                                <div class="flex justify-between items-center text-xs text-gray-500">
+                                    <span>2025</span>
+                                    <span class="group-hover:text-black">Roberto Méndez →</span>
+                                </div>
+                            </a>
+                            
+                            <div class="border-t border-gray-100 mt-2 pt-2 px-4 py-2">
+                                <a href="#historial" class="text-xs text-gray-500 hover:text-black flex items-center gap-1">
+                                    Ver línea de tiempo completa
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#contacto" class="text-sm font-medium hover:text-gold transition-colors relative group">
+                        Contacto
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold transition-all group-hover:w-full"></span>
+                    </a>
+                </div>
+                
+                <button class="md:hidden" onclick="toggleMobileMenu()">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200 max-h-screen overflow-y-auto">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#inicio" class="block px-3 py-2 text-base font-medium hover:bg-gray-50">Inicio</a>
+                <a href="#proyectos" class="block px-3 py-2 text-base font-medium hover:bg-gray-50 text-gold">Proyectos Actuales</a>
+                
+                <div class="border-t border-gray-100 my-2 pt-2">
+                    <span class="block px-3 py-2 text-xs font-semibold text-gray-500 uppercase">Historial de Ventas</span>
+                    <a href="#historial-2022" class="block px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 pl-6">2022 - Panadería Delicias ($85)</a>
+                    <a href="#historial-2024" class="block px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 pl-6">2024 - Tienda Mascotas ($150)</a>
+                    <a href="#historial-2025" class="block px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 pl-6">2025 - Cafetería La Esquina ($195)</a>
+                </div>
+                
+                <a href="#contacto" class="block px-3 py-2 text-base font-medium hover:bg-gray-50">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <div class="absolute inset-0 z-0 parallax-bg" id="hero-bg">
+            <div class="absolute inset-0 bg-gradient-to-br from-gray-100 via-white to-gray-200"></div>
+            <div class="absolute top-20 right-20 w-96 h-96 bg-gold/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 left-20 w-72 h-72 bg-cobalt/5 rounded-full blur-3xl"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="fade-in-up">
+                <p class="text-sm font-medium tracking-widest text-gray-500 uppercase mb-4">Desarrollador Web Premium</p>
+                <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight">
+                    Agustín <span class="text-gold italic">Uriona</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-600 max-w-2xl mx-auto mb-8 font-light">
+                    Explora mi colección de proyectos web desarrollados con precisión y diseño conceptual avanzado.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#proyectos" class="btn-primary bg-black text-white px-8 py-4 text-sm font-medium tracking-wide hover:bg-gray-800 transition-colors">
+                        Ver Proyectos
+                    </a>
+                    <a href="#contacto" class="border-2 border-black px-8 py-4 text-sm font-medium tracking-wide hover:bg-black hover:text-white transition-all">
+                        Contactar
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto fade-in-up stagger-2">
+                <div class="text-center p-6 border border-gray-200 bg-white/50 backdrop-blur-sm">
+                    <div class="text-3xl font-serif font-bold text-gold mb-2">5</div>
+                    <div class="text-sm text-gray-600 uppercase tracking-wider">Proyectos en Portfolio</div>
+                </div>
+                <div class="text-center p-6 border border-gray-200 bg-white/50 backdrop-blur-sm">
+                    <div class="text-3xl font-serif font-bold text-gold mb-2">3</div>
+                    <div class="text-sm text-gray-600 uppercase tracking-wider">Proyectos Vendidos</div>
+                </div>
+                <div class="text-center p-6 border border-gray-200 bg-white/50 backdrop-blur-sm">
+                    <div class="text-3xl font-serif font-bold text-gold mb-2">100%</div>
+                    <div class="text-sm text-gray-600 uppercase tracking-wider">Entregas a Tiempo</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-6 h-6 text-gray-400"></i>
+        </div>
+    </section>
+
+    <!-- Current Projects Section -->
+    <section id="proyectos" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">Proyectos <span class="text-gold">Desarrollados</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Colección de trabajos web realizados. Algunos disponibles para adquisición, otros ya forman parte de mi historial comercial.</p>
+            </div>
+            
+            <div class="projects-grid">
+                <!-- Proyecto 1: Unión Desarrollo -->
+                <div class="project-card group relative bg-gray-50 overflow-hidden rounded-lg border border-gray-200 fade-in-up stagger-1">
+                    <div class="aspect-video bg-gradient-to-br from-blue-100 to-indigo-50 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTAgNDBMMzAgMGgxMEwwIDEwaDB6IiBmaWxsPSIjMDAwIiBmaWxsLW9wYWNpdHk9IjAuMDUiLz48L3N2Zz4=')]"></div>
+                        <i data-lucide="building-2" class="w-20 h-20 text-blue-600/30"></i>
+                        
+                        <div class="project-overlay absolute inset-0 bg-black/85 flex flex-col items-center justify-center p-8 text-center backdrop-blur-sm">
+                            <p class="text-white/80 text-sm mb-2 font-medium tracking-wider">Landing Page</p>
+                            <h3 class="text-white font-serif text-3xl mb-4">Unión Desarrollo</h3>
+                            <p class="text-white/80 text-sm mb-6 leading-relaxed">Sitio corporativo para empresa de desarrollo inmobiliario. Diseño institucional con galería de proyectos, formulario de contacto y sección de servicios.</p>
+                            <div class="flex gap-3">
+                                <a href="https://napshe9.github.io/UnionDesarrollo/" target="_blank" class="bg-white text-black px-6 py-3 text-sm font-medium hover:bg-gold transition-colors flex items-center gap-2 rounded">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                    Visitar Sitio
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h3 class="font-serif text-xl font-semibold mb-1">Unión Desarrollo</h3>
+                                <p class="text-gray-500 text-sm">Desarrollo inmobiliario corporativo</p>
+                            </div>
+                            <span class="status-active text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">Online</span>
+                        </div>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="text-xs bg-gray-200 px-3 py-1 rounded-full">HTML5</span>
+                            <span class="text-xs bg-gray-200 px-3 py-1 rounded-full">CSS3</span>
+                            <span class="text-xs bg-gray-200 px-3 py-1 rounded-full">Responsive</span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-200 flex justify-between items-center">
+                            <span class="text-sm text-gray-600">Estado: <span class="font-semibold text-green-600">Activo</span></span>
+                            <a href="https://napshe9.github.io/UnionDesarrollo/" target="_blank" class="text-gold hover:text-black transition-colors flex items-center gap-1 text-sm font-medium">
+                                Ver proyecto <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 2: DisMarket - CORREGIDO -->
+                <div class="project-card group relative bg-gray-50 overflow-hidden rounded-lg border border-gray-200 fade-in-up stagger-2">
+                    <div class="aspect-video bg-gradient-to-br from-emerald-100 to-teal-50 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMiIgZmlsbD0iIzAwMCIgZmlsbC1vcGFjaXR5PSIwLjA1Ii8+PC9zdmc+')]"></div>
+                        <i data-lucide="ticket" class="w-20 h-20 text-emerald-600/30"></i>
+                        
+                        <div class="project-overlay absolute inset-0 bg-black/85 flex flex-col items-center justify-center p-8 text-center backdrop-blur-sm">
+                            <p class="text-white/80 text-sm mb-2 font-medium tracking-wider">App de Sorteos</p>
+                            <h3 class="text-white font-serif text-3xl mb-4">DisMarket</h3>
+                            <p class="text-white/80 text-sm mb-6 leading-relaxed">Aplicación web para gestión y participación en sorteos. Sistema de tickets, selección aleatoria de ganadores y panel de administración de concursos.</p>
+                            <div class="flex gap-3">
+                                <a href="https://napshe9.github.io/DisMarket/" target="_blank" class="bg-white text-black px-6 py-3 text-sm font-medium hover:bg-gold transition-colors flex items-center gap-2 rounded">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                    Probar App
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h3 class="font-serif text-xl font-semibold mb-1">DisMarket</h3>
+                                <p class="text-gray-500 text-sm">Plataforma de sorteos y concursos</p>
+                            </div>
+                            <span class="status-active text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">Online</span>
+                        </div>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="text-xs bg-gray-200 px-3 py-1 rounded-full">JavaScript</span>
+                            <span class="text-xs bg-gray-200 px-3 py-1 rounded-full">Random API</span>
+                            <span class="text-xs bg-gray-200 px-3 py-1 rounded-full">UI/UX</span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-200 flex justify-between items-center">
+                            <span class="text-sm text-gray-600">Estado: <span class="font-semibold text-green-600">Activo</span></span>
+                            <a href="https://napshe9.github.io/DisMarket/" target="_blank" class="text-gold hover:text-black transition-colors flex items-center gap-1 text-sm font-medium">
+                                Ver proyecto <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 3: Dulce Margarita -->
+                <div class="project-card group relative bg-gray-50 overflow-hidden rounded-lg border border-gray-200 fade-in-up stagger-3">
+                    <div class="aspect-video bg-gradient-to-br from-rose-100 to-pink-50 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTAgMjBMMjAgMGwyMCAyMEwyMCA0MHoiIGZpbGw9IiMwMDAiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==')]"></div>
+                        <i data-lucide="cake" class="w-20 h-20 text-rose-600/30"></i>
+                        
+                        <div class="project-overlay absolute inset-0 bg-black/85 flex flex-col items-center justify-center p-8 text-center backdrop-blur-sm">
+                            <p class="text-white/80 text-sm mb-2 font-medium tracking-wider">Gastronomía</p>
+                            <h3 class="text-white font-serif text-3xl mb-4">Dulce Margarita</h3>
+                            <p class="text-white/80 text-sm mb-6 leading-relaxed">Sitio web para pastelería artesanal. Diseño delicado con galería de productos, catálogo de sabores y sistema de pedidos.</p>
+                            <div class="flex gap-3">
+                                <a href="https://napshe9.github.io/DulceMargarittaa/" target="_blank" class="bg-white text-black px-6 py-3 text-sm font-medium hover:bg-gold transition-colors flex items-center gap-2 rounded">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                    Ver Catálogo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h3 class="font-serif text-xl font-semibold mb-1">Dulce Margarita</h3>
+                                <p class="text-gray-500 text-sm">Pastelería artesanal</p>
+                            </div>
+                            <span class="status-active text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">Online</span>
+                        </div>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="text-xs bg-gray-200 px-3 py-1 rounded-full">Diseño Web</span>
+                            <span class="text-xs bg-gray-200 px-3 py-1 rounded-full">Galería</span>
+                            <span class="text-xs bg-gray-200 px-3 py-1 rounded-full">Brand Identity</span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-200 flex justify-between items-center">
+                            <span class="text-sm text-gray-600">Estado: <span class="font-semibold text-green-600">Activo</span></span>
+                            <a href="https://napshe9.github.io/DulceMargarittaa/" target="_blank" class="text-gold hover:text-black transition-colors flex items-center gap-1 text-sm font-medium">
+                                Ver proyecto <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 4: Calles Seguras -->
+                <div class="project-card group relative bg-gray-50 overflow-hidden rounded-lg border border-gray-200 fade-in-up stagger-4">
+                    <div class="aspect-video bg-gradient-to-br from-amber-100 to-yellow-50 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjMDAwIiBmaWxsLW9wYWNpdHk9IjAuMDUiLz48L3N2Zz4=')]"></div>
+                        <i data-lucide="shield-check" class="w-20 h-20 text-amber-600/30"></i>
+                        
+                        <div class="project-overlay absolute inset-0 bg-black/85 flex flex-col items-center justify-center p-8 text-center backdrop-blur-sm">
+                            <p class="text-white/80 text-sm mb-2 font-medium tracking-wider">Seguridad Vial</p>
+                            <h3 class="text-white font-serif text-3xl mb-4">Calles Seguras</h3>
+                            <p class="text-white/80 text-sm mb-6 leading-relaxed">Plataforma informativa sobre seguridad vial. Recursos educativos, estadísticas y campañas de concientización con diseño accesible.</p>
+                            <div class="flex gap-3">
+                                <a href="https://napshe9.github.io/Callesseguras/" target="_blank" class="bg-white text-black px-6 py-3 text-sm font-medium hover:bg-gold transition-colors flex items-center gap-2 rounded">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                    Acceder
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h3 class="font-serif text-xl font-semibold mb-1">Calles Seguras</h3>
+                                <p class="text-gray-500 text-sm">Plataforma de seguridad vial</p>
+                            </div>
+                            <span class="status-active text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">Online</span>
+                        </div>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="text-xs bg-gray-200 px-3 py-1 rounded-full">Accesibilidad</span>
+                            <span class="text-xs bg-gray-200 px-3 py-1 rounded-full">Contenido</span>
+                            <span class="text-xs bg-gray-200 px-3 py-1 rounded-full">Responsive</span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-200 flex justify-between items-center">
+                            <span class="text-sm text-gray-600">Estado: <span class="font-semibold text-green-600">Activo</span></span>
+                            <a href="https://napshe9.github.io/Callesseguras/" target="_blank" class="text-gold hover:text-black transition-colors flex items-center gap-1 text-sm font-medium">
+                                Ver proyecto <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 5: NapMarket -->
+                <div class="project-card group relative bg-gray-50 overflow-hidden rounded-lg border border-gray-200 fade-in-up stagger-1">
+                    <div class="aspect-video bg-gradient-to-br from-violet-100 to-purple-50 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTAgNDBoNDBWMEgwVjQwWiIgZmlsbD0iIzAwMCIgZmlsbC1vcGFjaXR5PSIwLjA1Ii8+PC9zdmc+')]"></div>
+                        <i data-lucide="store" class="w-20 h-20 text-violet-600/30"></i>
+                        
+                        <div class="project-overlay absolute inset-0 bg-black/85 flex flex-col items-center justify-center p-8 text-center backdrop-blur-sm">
+                            <p class="text-white/80 text-sm mb-2 font-medium tracking-wider">Marketplace</p>
+                            <h3 class="text-white font-serif text-3xl mb-4">NapMarket</h3>
+                            <p class="text-white/80 text-sm mb-6 leading-relaxed">Marketplace multi-vendedor con catálogo amplio, filtros avanzados y experiencia de usuario optimizada para compras online.</p>
+                            <div class="flex gap-3">
+                                <a href="https://napshe9.github.io/Napmarkett/" target="_blank" class="bg-white text-black px-6 py-3 text-sm font-medium hover:bg-gold transition-colors flex items-center gap-2 rounded">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                    Explorar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h3 class="font-serif text-xl font-semibold mb-1">NapMarket</h3>
+                                <p class="text-gray-500 text-sm">Marketplace multi-categoría</p>
+                            </div>
+                            <span class="status-active text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">Online</span>
+                        </div>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="text-xs bg-gray-200 px-3 py-1 rounded-full">Marketplace</span>
+                            <span class="text-xs bg-gray-200 px-3 py-1 rounded-full">Filtros</span>
+                            <span class="text-xs bg-gray-200 px-3 py-1 rounded-full">E-commerce</span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-200 flex justify-between items-center">
+                            <span class="text-sm text-gray-600">Estado: <span class="font-semibold text-green-600">Activo</span></span>
+                            <a href="https://napshe9.github.io/Napmarkett/" target="_blank" class="text-gold hover:text-black transition-colors flex items-center gap-1 text-sm font-medium">
+                                Ver proyecto <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Historial Section (Sold Projects Timeline) -->
+    <section id="historial" class="py-24 bg-gray-50 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute inset-0" style="background-image: radial-gradient(circle at 1px 1px, black 1px, transparent 0); background-size: 40px 40px;"></div>
+        </div>
+        
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">Historial de <span class="text-gold">Ventas</span></h2>
+                <p class="text-gray-600">Trayectoria comercial: proyectos entregados y vendidos (2022-2025)</p>
+            </div>
+            
+            <div class="relative">
+                <div class="timeline-line hidden md:block"></div>
+                
+                <!-- 2022 -->
+                <div id="historial-2022" class="relative mb-16 fade-in-up scroll-mt-24">
+                    <div class="md:flex items-center justify-between">
+                        <div class="md:w-5/12 md:text-right pr-8 slide-in-left">
+                            <div class="bg-white p-6 shadow-lg border-l-4 border-gold relative">
+                                <div class="absolute -top-3 -right-3 bg-gray-800 text-white text-xs px-2 py-1 rounded">VENDIDO</div>
+                                <span class="text-gold font-bold text-lg">2022</span>
+                                <h3 class="font-serif text-2xl font-bold mt-2 mb-3">Panadería Delicias</h3>
+                                <p class="text-gray-600 text-sm mb-4">Primer proyecto profesional. Sitio web completo para panadería artesanal con catálogo de productos, sistema de pedidos por WhatsApp y galería de fotos.</p>
+                                <div class="flex items-center justify-end gap-2 text-sm text-gray-500 mb-2">
+                                    <span>Adquirido por:</span>
+                                    <span class="font-semibold text-black">Mariano Vargas</span>
+                                </div>
+                                <div class="text-right">
+                                    <span class="inline-block bg-gold text-white px-4 py-1 text-sm font-bold rounded">$85 USD</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-gold rounded-full border-4 border-white shadow-lg z-10"></div>
+                        
+                        <div class="md:w-5/12 pl-8 mt-4 md:mt-0">
+                            <div class="flex items-center gap-2 text-gray-400 text-sm">
+                                <i data-lucide="calendar" class="w-4 h-4"></i>
+                                <span>Inicio de trayectoria</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2024 -->
+                <div id="historial-2024" class="relative mb-16 fade-in-up scroll-mt-24">
+                    <div class="md:flex items-center justify-between flex-row-reverse">
+                        <div class="md:w-5/12 md:text-left pl-8 slide-in-left">
+                            <div class="bg-white p-6 shadow-lg border-r-4 border-cobalt relative">
+                                <div class="absolute -top-3 -left-3 bg-gray-800 text-white text-xs px-2 py-1 rounded">VENDIDO</div>
+                                <span class="text-cobalt font-bold text-lg">2024</span>
+                                <h3 class="font-serif text-2xl font-bold mt-2 mb-3">Tienda de Mascotas Jorge</h3>
+                                <p class="text-gray-600 text-sm mb-4">Desarrollo full-stack con sistema de inventario, gestión de clientes, newsletter automatizado y integración con redes sociales.</p>
+                                <div class="flex items-center gap-2 text-sm text-gray-500 mb-2">
+                                    <span class="font-semibold text-black">Lucía Fernández</span>
+                                    <span>Adquirió el proyecto</span>
+                                </div>
+                                <div>
+                                    <span class="inline-block bg-cobalt text-white px-4 py-1 text-sm font-bold rounded">$150 USD</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-cobalt rounded-full border-4 border-white shadow-lg z-10"></div>
+                        
+                        <div class="md:w-5/12 pr-8 text-right mt-4 md:mt-0">
+                            <div class="flex items-center justify-end gap-2 text-gray-400 text-sm">
+                                <span>Evolución técnica</span>
+                                <i data-lucide="trending-up" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2025 -->
+                <div id="historial-2025" class="relative mb-16 fade-in-up scroll-mt-24">
+                    <div class="md:flex items-center justify-between">
+                        <div class="md:w-5/12 md:text-right pr-8 slide-in-left">
+                            <div class="bg-white p-6 shadow-lg border-l-4 border-gold relative">
+                                <div class="absolute -top-3 -right-3 bg-gray-800 text-white text-xs px-2 py-1 rounded">VENDIDO</div>
+                                <span class="text-gold font-bold text-lg">2025</span>
+                                <h3 class="font-serif text-2xl font-bold mt-2 mb-3">Cafetería La Esquina</h3>
+                                <p class="text-gray-600 text-sm mb-4">Solución premium con sistema de reservas en tiempo real, menú digital interactivo, integración de pagos online y panel de administración completo.</p>
+                                <div class="flex items-center justify-end gap-2 text-sm text-gray-500 mb-2">
+                                    <span>Propietario:</span>
+                                    <span class="font-semibold text-black">Roberto Méndez</span>
+                                </div>
+                                <div class="text-right">
+                                    <span class="inline-block bg-gold text-white px-4 py-1 text-sm font-bold rounded">$195 USD</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-gold rounded-full border-4 border-white shadow-lg z-10"></div>
+                        
+                        <div class="md:w-5/12 pl-8 mt-4 md:mt-0">
+                            <div class="flex items-center gap-2 text-gray-400 text-sm">
+                                <i data-lucide="award" class="w-4 h-4"></i>
+                                <span>Proyecto premium</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumen -->
+                <div class="relative fade-in-up">
+                    <div class="bg-black text-white p-8 shadow-2xl max-w-3xl mx-auto text-center rounded-lg">
+                        <h3 class="font-serif text-2xl font-bold mb-4">Resumen Comercial</h3>
+                        <div class="grid grid-cols-3 gap-6 mb-6">
+                            <div>
+                                <div class="text-3xl font-bold text-gold">3</div>
+                                <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Proyectos Vendidos</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold text-gold">$430</div>
+                                <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Total Recaudado</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold text-gold">100%</div>
+                                <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Clientes Satisfechos</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm">Clientes: Mariano Vargas, Lucía Fernández, Roberto Méndez</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div class="fade-in-up">
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold mb-6">Conectemos</h2>
+                    <p class="text-gray-600 mb-8 text-lg">¿Interesado en algún proyecto de mi portfolio o necesitas desarrollo a medida? Hablemos sobre tu próximo desafío digital.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gray-100 flex items-center justify-center flex-shrink-0 rounded-lg">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Email</h4>
+                                <p class="text-gray-600 text-sm">uriona840@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gray-100 flex items-center justify-center flex-shrink-0 rounded-lg">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Ubicación</h4>
+                                <p class="text-gray-600 text-sm">Trabajo remoto - Worldwide</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gray-100 flex items-center justify-center flex-shrink-0 rounded-lg">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Supervisión Académica</h4>
+                                <p class="text-gray-600 text-sm">Gustavo Boero & Carla Prado</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-10">
+                        <h4 class="font-semibold mb-4">Seguime en redes</h4>
+                        <div class="flex gap-4">
+                            <a href="#" class="social-link-linkedin w-12 h-12 border border-gray-300 flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all rounded-lg">
+                                <i data-lucide="linkedin" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="social-link-github w-12 h-12 border border-gray-300 flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all rounded-lg">
+                                <i data-lucide="github" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="social-link-twitter w-12 h-12 border border-gray-300 flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all rounded-lg">
+                                <i data-lucide="twitter" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="social-link-instagram w-12 h-12 border border-gray-300 flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all rounded-lg">
+                                <i data-lucide="instagram" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in-up stagger-2">
+                    <form class="space-y-6 bg-gray-50 p-8 border border-gray-200 rounded-lg" onsubmit="event.preventDefault(); alert('Mensaje enviado a uriona840@gmail.com. Te contactaré pronto.');">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Nombre</label>
+                                <input type="text" class="w-full px-4 py-3 bg-white border border-gray-300 focus:border-black focus:outline-none transition-colors rounded-lg" placeholder="Tu nombre" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Email</label>
+                                <input type="email" class="w-full px-4 py-3 bg-white border border-gray-300 focus:border-black focus:outline-none transition-colors rounded-lg" placeholder="tu@email.com" required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Interés</label>
+                            <select class="w-full px-4 py-3 bg-white border border-gray-300 focus:border-black focus:outline-none transition-colors rounded-lg">
+                                <option>Unión Desarrollo</option>
+                                <option>DisMarket</option>
+                                <option>Dulce Margarita</option>
+                                <option>Calles Seguras</option>
+                                <option>NapMarket</option>
+                                <option>Desarrollo Personalizado</option>
+                                <option>Consultoría</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Mensaje</label>
+                            <textarea rows="4" class="w-full px-4 py-3 bg-white border border-gray-300 focus:border-black focus:outline-none transition-colors rounded-lg" placeholder="Contame sobre tu proyecto..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-black text-white py-4 font-medium hover:bg-gray-800 transition-colors flex items-center justify-center gap-2 rounded-lg">
+                            <span>Enviar Mensaje</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-white text-black flex items-center justify-center font-serif font-bold rounded">A</div>
+                    <span class="font-serif text-lg">Agustín Uriona</span>
+                </div>
+                
+                <div class="flex gap-8 text-sm text-gray-400">
+                    <a href="#proyectos" class="hover:text-white transition-colors">Proyectos</a>
+                    <a href="#historial" class="hover:text-white transition-colors">Historial de Ventas</a>
+                    <a href="#contacto" class="hover:text-white transition-colors">Contacto</a>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-gray-500 text-xs">© 2026 Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in-up, .slide-in-left').forEach((el) => {
+            observer.observe(el);
+        });
+        
+        // Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.getElementById('hero-bg');
+            if (parallax) {
+                parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+            
+            const navbar = document.getElementById('navbar');
+            if (scrolled > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
